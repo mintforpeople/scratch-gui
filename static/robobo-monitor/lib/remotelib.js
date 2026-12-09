@@ -105,7 +105,10 @@ function Remote(ip,passwd){
   this.panLastTime = Date.now();
   this.tiltLastTime = Date.now();
   
-  ;
+  // Keep track of the object frame so know when to make a new list
+  this.lastObjectFrame = undefined;
+  this.currentObjectFrame = undefined;
+  this.detectedObjectDict = {};
 
   
 
@@ -940,45 +943,85 @@ Remote.prototype = {
   /* VISION-BASED INTERACTION FUNCTIONS   *
   /***************************************/
 
+  findTopObjectsByMetric: function(compFunc) {
+    // Returns a LIST of the FOUR object LABELS from the current objectdict 
+    // that have the greatest value based on some comparison function
+    // If 1-3 objects are detected, will return a shorter list
+    // If no object is detected, will return [""]
+    const topObjectLabels = [];
+    let objectdict = this.statusmap.get("objectdict");
+    let newdict;
+
+    for (let i=0; i<4; i++) {
+      let obj = undefined;
+      let bestobj = undefined;
+      for (let label in objectdict){
+        obj = objectdict[label];
+        if ((bestobj == undefined) || (compFunc(obj) > compFunc(bestobj))) {
+          bestobj = obj
+        }
+      }
+      if (bestobj != undefined) {
+        topObjectLabels.push(bestobj["label"]);
+        newdict = {};
+        Object.assign(newdict, objectdict);
+        delete newdict[bestobj.label];
+        objectdict = newdict;
+      }
+    }
+    return topObjectLabels
+  },
+
+  compSize: function(obj) {
+    return obj["height"]*obj["width"]
+  },
+
+  compConfidence: function(obj) {
+    return obj["confidence"];
+  },
+
+  compRelevance: function(obj) {
+    return obj["confidence"]*obj["height"]*obj["width"]
+  },
 
   getObjectLabel: function(objectType){
-    if ((objectType == this.statusmap.get("objectlabel")) || (objectType == "any")) {
-      return this.statusmap.get("objectlabel");
-    } else {
+    if (this.statusmap.get("objectdict")[objectType] == undefined){
       return ""
+    } else {
+      return this.statusmap.get("objectdict")[objectType]["label"]
     }
   },
 
   getObjectCoord: function(objectType, axis){
-    if ((objectType == this.statusmap.get("objectlabel")) || (objectType == "any")) {
-      return this.statusmap.get("object" + axis);
-    } else {
+    if (this.statusmap.get("objectdict")[objectType] == undefined){
       return 0
+    } else {
+      return this.statusmap.get("objectdict")[objectType]["pos"+axis]
     }
   },
 
   // For height and width (currently not used)
   getObjectDims: function(objectType, dim){
-    if ((objectType == this.statusmap.get("objectlabel")) || (objectType == "any")) {
-      return this.statusmap.get("object" + dim);
-    } else {
+    if (this.statusmap.get("objectdict")[objectType] == undefined){
       return 0
+    } else {
+      return this.statusmap.get("objectdict")[objectType][dim]
     }
   },
 
   getObjectSize: function(objectType){
-    if ((objectType == this.statusmap.get("objectlabel")) || (objectType == "any")) {
-      return this.statusmap.get("objectheight") * this.statusmap.get("objectwidth")
-    } else {
+    if (this.statusmap.get("objectdict")[objectType] == undefined){
       return 0
+    } else {
+      return this.statusmap.get("objectdict")[objectType]["height"] * this.statusmap.get("objectdict")[objectType]["width"]
     }
   },
 
   getObjectConfidence: function(objectType){
-    if ((objectType == this.statusmap.get("objectlabel")) || (objectType == "any")) {
-      return this.statusmap.get("objectconfidence");
-    } else {
+    if (this.statusmap.get("objectdict")[objectType] == undefined){
       return 0
+    } else {
+      return this.statusmap.get("objectdict")[objectType]["confidence"]
     }
   },
 
@@ -1211,6 +1254,11 @@ Remote.prototype = {
     this.statusmap.set("claps", 0);
   },
 
+    resetObjectDetection: function () {
+    this.statusmap.set("objectlabel", "");
+    this.statusmap.set("objectdict", JSON.parse('{"":{"id":"", "label":"","posx":"0", "posy":"0", "width":"0", "height":"0", "confidence":"0"}}'));
+  },
+
   resetSensors : function () {
     this.resetFaceSensor();
 
@@ -1231,6 +1279,8 @@ Remote.prototype = {
     this.resetClapSensor();
 
     this.resetQRSensor();
+
+    this.resetObjectDetection();
   },
 
   getError : function () {
@@ -1648,23 +1698,29 @@ Remote.prototype = {
 
     //OBJECT DETECTION
     else if (msg.name == "DETECTED_OBJECT") {
-      this.statusmap.set("detectedobjectmessage", JSON.stringify(msg))
+      this.currentObjectFrame = msg.value["frame_id"];
 
-      // Only trigger onObjectAppears if the label ! = "" and is diff from the previous
-      if ((msg.value["label"] != this.statusmap.get("objectlabel")) && (msg.value["label"] != "")) {
-        this.callCallback("onObjectAppear")
-      };
+      // If no object currently detected, "frame_id" will not exist in msg
+      // Must update statusmap right away, bc no new message sent until new object detected
+      if (this.currentObjectFrame == undefined) {
+        this.detectedObjectDict = {}
+        this.detectedObjectDict[msg.value["label"]] = msg.value;
+        this.statusmap.set("objectdict", this.detectedObjectDict)
+      }
+      // If same frame, just add the object to the list
+      else if (this.currentObjectFrame == this.lastObjectFrame) {
+        this.detectedObjectDict[msg.value["label"]] = msg.value;
+      } else {
+        // only update the statusmap once a frame is complete
+        this.statusmap.set("objectdict", this.detectedObjectDict);
+        // start new list and frame
+        this.lastObjectFrame = this.currentObjectFrame;
+        this.detectedObjectDict = {}
+        this.detectedObjectDict[msg.value["label"]] = msg.value;
 
-      this.statusmap.set("objectid", msg.value["id"]);
+      }
+
       this.statusmap.set("objectlabel", msg.value["label"]);
-
-      this.statusmap.set("objectx", parseInt(msg.value["posx"]));
-      this.statusmap.set("objecty", parseInt(msg.value["posy"]));
-      this.statusmap.set("objectwidth", parseInt(msg.value["width"]));
-      this.statusmap.set("objectheight", parseInt(msg.value["height"]));
-      this.statusmap.set("objectconfidence", parseFloat(msg.value["confidence"]));
-
-      this.callCallback("onNewObject");
 
     }
 

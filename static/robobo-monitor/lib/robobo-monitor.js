@@ -50,6 +50,7 @@ var wheelRightSpeedGauge;
 
 var clapNotificationCounter = 0;
 
+
 // map from object detection labels to emoji UTF values
 const emojiMap = new Map();
 emojiMap.set("robobo", "&#x1F916"); //robot
@@ -62,15 +63,17 @@ emojiMap.set("knife", "&#x1F52A");//kitchen knife
 emojiMap.set("spoon", "&#x1F944"); //spoon
 emojiMap.set("cat", "&#x1F431"); //cat face
 emojiMap.set("dog", "&#x1F436"); //dog face
-emojiMap.set("remote control", "&#x1F3AE"); //video game
+emojiMap.set("remote", "&#x1F3AE"); //video game
 emojiMap.set("keyboard", "&#x2328"); //keyboard
 emojiMap.set("book", "&#x1F4D5"); //closed book
 emojiMap.set("person", "&#x1F9D1"); //person
 emojiMap.set("car", "&#x1F698"); //oncoming automobile
+emojiMap.set("bicycle", "&#x1F6B2"); //bicycle
+emojiMap.set("motorcycle", "&#x1F3CD"); //motorcycle
 emojiMap.set("traffic light", "&#x1F6A6"); //vertical traffic light
 emojiMap.set("stop sign", "&#x1F6D1"); //stop sign
 emojiMap.set("bottle", "&#x1F37C"); //baby bottle
-emojiMap.set("glass of wine", "&#X1F377"); //wine glass
+emojiMap.set("wine glass", "&#X1F377"); //wine glass
 emojiMap.set("cup", "&#x1F964"); //cup with straw
 emojiMap.set("banana", "&#x1F34C"); //banana
 emojiMap.set("apple", "&#x1F34E"); //red apple
@@ -78,7 +81,25 @@ emojiMap.set("orange", "&#x1F34A"); //tangerine
 emojiMap.set("mouse", "&#x1F5B1"); //computer mouse
 emojiMap.set("cell phone", "&#x1F4F1"); //mobile phone
 emojiMap.set("vase", "&#x1F3FA"); //amphora
-emojiMap.set("", ""); //blank for no object found
+emojiMap.set("", "") //blank for no object found
+
+/* To add:
+speed 50 sign
+speed 120 sign
+traffic light green
+traffic light yellow
+traffic light red*/
+
+function getEmoji(label){
+  emoji = emojiMap.get(label);
+  if (emoji == undefined) {
+    // If an object is detected that's not in the emojiMap
+    return "&#xFFFD" // unicode replacement character
+  }
+  else {
+    return emoji
+  }
+}
 
 /* Change color of claps element and  decrement in 1 the notification counter */
 
@@ -460,14 +481,29 @@ function updateSensors() {
     setElementHTML("qr-sensor-size", replaceUndefined(rem.getQRDist()));
   
 
-    // update object recognition values
-    setElementHTML("object-recognition-label", replaceUndefined(rem.getObjectLabel('any')));
-    const objectPos = rem.getObjectCoord('any', 'x') + ", " + rem.getObjectCoord('any', 'y');
+    // Update object recognition values
+    // Find top 4 object labels
+    const mostRelevantObjects = rem.findTopObjectsByMetric(rem.compRelevance);
+    const mostRelevantIcons = mostRelevantObjects.map(getEmoji);
+
+    // Text gives info for most relevant object
+    const topObject = mostRelevantObjects.shift();
+    setElementHTML("object-recognition-label", replaceUndefined(rem.getObjectLabel(topObject)));
+    const objectPos = rem.getObjectCoord(topObject, 'x') + ", " + rem.getObjectCoord(topObject, 'y');
     setElementHTML("object-recognition-pos", replaceUndefined(objectPos));
-    setElementHTML("object-recognition-size", replaceUndefined(rem.getObjectSize('any')));
-    setElementHTML("object-recognition-confidence", replaceUndefined(formatNumber(rem.getObjectConfidence('any'), 3)));
-    const objectIcon = emojiMap.get(rem.getObjectLabel('any'))
-    setElementHTML("object-recognition-icon", replaceUndefined(objectIcon))
+    setElementHTML("object-recognition-size", replaceUndefined(rem.getObjectSize(topObject)));
+    setElementHTML("object-recognition-confidence", replaceUndefined(formatNumber(rem.getObjectConfidence(topObject), 3)));
+    
+    // Add icons
+    const objectIcon = mostRelevantIcons.shift();
+    setElementHTML("object-recognition-icon", replaceUndefined(objectIcon));
+    let iconString = ""
+    for (let icon of mostRelevantIcons){
+      iconString += icon;
+      iconString += " ";
+    };
+    iconString = iconString.trimEnd();
+    setElementHTML("object-recognition-small-icons", replaceUndefined(iconString));
 
     // update IR sensors raw value
     var errorValue = 65535; // If the sensor is broken, this value is received.
