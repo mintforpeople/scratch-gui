@@ -1,180 +1,21 @@
-/******/ (function(modules) { // webpackBootstrap
-/******/ 	// The module cache
-/******/ 	var installedModules = {};
-/******/
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/
-/******/ 		// Check if module is in cache
-/******/ 		if(installedModules[moduleId]) {
-/******/ 			return installedModules[moduleId].exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = installedModules[moduleId] = {
-/******/ 			i: moduleId,
-/******/ 			l: false,
-/******/ 			exports: {}
-/******/ 		};
-/******/
-/******/ 		// Execute the module function
-/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
-/******/
-/******/ 		// Flag the module as loaded
-/******/ 		module.l = true;
-/******/
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/
-/******/
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = modules;
-/******/
-/******/ 	// expose the module cache
-/******/ 	__webpack_require__.c = installedModules;
-/******/
-/******/ 	// define getter function for harmony exports
-/******/ 	__webpack_require__.d = function(exports, name, getter) {
-/******/ 		if(!__webpack_require__.o(exports, name)) {
-/******/ 			Object.defineProperty(exports, name, { enumerable: true, get: getter });
-/******/ 		}
-/******/ 	};
-/******/
-/******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = function(exports) {
-/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		}
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
-/******/
-/******/ 	// create a fake namespace object
-/******/ 	// mode & 1: value is a module id, require it
-/******/ 	// mode & 2: merge all properties of value into the ns
-/******/ 	// mode & 4: return value when already ns object
-/******/ 	// mode & 8|1: behave like require
-/******/ 	__webpack_require__.t = function(value, mode) {
-/******/ 		if(mode & 1) value = __webpack_require__(value);
-/******/ 		if(mode & 8) return value;
-/******/ 		if((mode & 4) && typeof value === 'object' && value && value.__esModule) return value;
-/******/ 		var ns = Object.create(null);
-/******/ 		__webpack_require__.r(ns);
-/******/ 		Object.defineProperty(ns, 'default', { enumerable: true, value: value });
-/******/ 		if(mode & 2 && typeof value != 'string') for(var key in value) __webpack_require__.d(ns, key, function(key) { return value[key]; }.bind(null, key));
-/******/ 		return ns;
-/******/ 	};
-/******/
-/******/ 	// getDefaultExport function for compatibility with non-harmony modules
-/******/ 	__webpack_require__.n = function(module) {
-/******/ 		var getter = module && module.__esModule ?
-/******/ 			function getDefault() { return module['default']; } :
-/******/ 			function getModuleExports() { return module; };
-/******/ 		__webpack_require__.d(getter, 'a', getter);
-/******/ 		return getter;
-/******/ 	};
-/******/
-/******/ 	// Object.prototype.hasOwnProperty.call
-/******/ 	__webpack_require__.o = function(object, property) { return Object.prototype.hasOwnProperty.call(object, property); };
-/******/
-/******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "";
-/******/
-/******/
-/******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(__webpack_require__.s = "./node_modules/babel-loader/lib/index.js?!./node_modules/scratch-vm/src/extension-support/extension-worker.js");
-/******/ })
-/************************************************************************/
-/******/ ({
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/scratch-vm/src/extension-support/extension-worker.js":
-/*!*******************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4!./node_modules/scratch-vm/src/extension-support/extension-worker.js ***!
-  \*******************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-/* WEBPACK VAR INJECTION */(function(global) {function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-/* eslint-env worker */
-
-var ArgumentType = __webpack_require__(/*! ../extension-support/argument-type */ "./node_modules/scratch-vm/src/extension-support/argument-type.js");
-var BlockType = __webpack_require__(/*! ../extension-support/block-type */ "./node_modules/scratch-vm/src/extension-support/block-type.js");
-var dispatch = __webpack_require__(/*! ../dispatch/worker-dispatch */ "./node_modules/scratch-vm/src/dispatch/worker-dispatch.js");
-var TargetType = __webpack_require__(/*! ../extension-support/target-type */ "./node_modules/scratch-vm/src/extension-support/target-type.js");
-var ExtensionWorker = /*#__PURE__*/function () {
-  function ExtensionWorker() {
-    var _this = this;
-    _classCallCheck(this, ExtensionWorker);
-    this.nextExtensionId = 0;
-    this.initialRegistrations = [];
-    dispatch.waitForConnection.then(function () {
-      dispatch.call('extensions', 'allocateWorker').then(function (x) {
-        var _x = _slicedToArray(x, 2),
-          id = _x[0],
-          extension = _x[1];
-        _this.workerId = id;
-        try {
-          importScripts(extension);
-          var initialRegistrations = _this.initialRegistrations;
-          _this.initialRegistrations = null;
-          Promise.all(initialRegistrations).then(function () {
-            return dispatch.call('extensions', 'onWorkerInit', id);
-          });
-        } catch (e) {
-          dispatch.call('extensions', 'onWorkerInit', id, e);
-        }
-      });
-    });
-    this.extensions = [];
-  }
-  return _createClass(ExtensionWorker, [{
-    key: "register",
-    value: function register(extensionObject) {
-      var extensionId = this.nextExtensionId++;
-      this.extensions.push(extensionObject);
-      var serviceName = "extension.".concat(this.workerId, ".").concat(extensionId);
-      var promise = dispatch.setService(serviceName, extensionObject).then(function () {
-        return dispatch.call('extensions', 'registerExtensionService', serviceName);
-      });
-      if (this.initialRegistrations) {
-        this.initialRegistrations.push(promise);
-      }
-      return promise;
-    }
-  }]);
-}();
-global.Scratch = global.Scratch || {};
-global.Scratch.ArgumentType = ArgumentType;
-global.Scratch.BlockType = BlockType;
-global.Scratch.TargetType = TargetType;
-
-/**
- * Expose only specific parts of the worker to extensions.
- */
-var extensionWorker = new ExtensionWorker();
-global.Scratch.extensions = {
-  register: extensionWorker.register.bind(extensionWorker)
-};
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../webpack/buildin/global.js */ "./node_modules/webpack/buildin/global.js")))
-
-/***/ }),
+(function webpackUniversalModuleDefinition(root, factory) {
+	if(typeof exports === 'object' && typeof module === 'object')
+		module.exports = factory();
+	else if(typeof define === 'function' && define.amd)
+		define([], factory);
+	else if(typeof exports === 'object')
+		exports["VirtualMachine"] = factory();
+	else
+		root["VirtualMachine"] = factory();
+})(self, () => {
+return /******/ (() => { // webpackBootstrap
+/******/ 	var __webpack_modules__ = ({
 
 /***/ "./node_modules/microee/index.js":
 /*!***************************************!*\
   !*** ./node_modules/microee/index.js ***!
   \***************************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
+/***/ ((module) => {
 
 function M() { this._events = {}; }
 M.prototype = {
@@ -234,8 +75,7 @@ module.exports = M;
 /*!***************************************************!*\
   !*** ./node_modules/minilog/lib/common/filter.js ***!
   \***************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 // default filter
 var Transform = __webpack_require__(/*! ./transform.js */ "./node_modules/minilog/lib/common/transform.js");
@@ -301,8 +141,7 @@ module.exports = Filter;
 /*!****************************************************!*\
   !*** ./node_modules/minilog/lib/common/minilog.js ***!
   \****************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ./transform.js */ "./node_modules/minilog/lib/common/transform.js"),
     Filter = __webpack_require__(/*! ./filter.js */ "./node_modules/minilog/lib/common/filter.js");
@@ -357,8 +196,7 @@ exports.enable = function() {
 /*!******************************************************!*\
   !*** ./node_modules/minilog/lib/common/transform.js ***!
   \******************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var microee = __webpack_require__(/*! microee */ "./node_modules/microee/index.js");
 
@@ -440,8 +278,7 @@ module.exports = Transform;
 /*!***********************************************!*\
   !*** ./node_modules/minilog/lib/web/array.js ***!
   \***********************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ../common/transform.js */ "./node_modules/minilog/lib/common/transform.js"),
     cache = [ ];
@@ -465,8 +302,7 @@ module.exports = logger;
 /*!*************************************************!*\
   !*** ./node_modules/minilog/lib/web/console.js ***!
   \*************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ../common/transform.js */ "./node_modules/minilog/lib/common/transform.js");
 
@@ -508,8 +344,7 @@ module.exports = logger;
 /*!**********************************************************!*\
   !*** ./node_modules/minilog/lib/web/formatters/color.js ***!
   \**********************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ../../common/transform.js */ "./node_modules/minilog/lib/common/transform.js"),
     color = __webpack_require__(/*! ./util.js */ "./node_modules/minilog/lib/web/formatters/util.js");
@@ -537,8 +372,7 @@ module.exports = logger;
 /*!************************************************************!*\
   !*** ./node_modules/minilog/lib/web/formatters/minilog.js ***!
   \************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ../../common/transform.js */ "./node_modules/minilog/lib/common/transform.js"),
     color = __webpack_require__(/*! ./util.js */ "./node_modules/minilog/lib/web/formatters/util.js"),
@@ -574,8 +408,7 @@ module.exports = logger;
 /*!*********************************************************!*\
   !*** ./node_modules/minilog/lib/web/formatters/util.js ***!
   \*********************************************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
+/***/ ((module) => {
 
 var hex = {
   black: '#000',
@@ -605,8 +438,7 @@ module.exports = color;
 /*!***********************************************!*\
   !*** ./node_modules/minilog/lib/web/index.js ***!
   \***********************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, exports, __webpack_require__) => {
 
 var Minilog = __webpack_require__(/*! ../common/minilog.js */ "./node_modules/minilog/lib/common/minilog.js");
 
@@ -658,8 +490,7 @@ exports.backends = {
 /*!*******************************************************!*\
   !*** ./node_modules/minilog/lib/web/jquery_simple.js ***!
   \*******************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ../common/transform.js */ "./node_modules/minilog/lib/common/transform.js");
 
@@ -743,8 +574,7 @@ module.exports = AjaxLogger;
 /*!******************************************************!*\
   !*** ./node_modules/minilog/lib/web/localstorage.js ***!
   \******************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var Transform = __webpack_require__(/*! ../common/transform.js */ "./node_modules/minilog/lib/common/transform.js"),
     cache = false;
@@ -764,30 +594,13 @@ module.exports = logger;
 
 /***/ }),
 
-/***/ "./node_modules/scratch-vm/src/dispatch/shared-dispatch.js":
-/*!*****************************************************************!*\
-  !*** ./node_modules/scratch-vm/src/dispatch/shared-dispatch.js ***!
-  \*****************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ "./src/dispatch/shared-dispatch.js":
+/*!*****************************************!*\
+  !*** ./src/dispatch/shared-dispatch.js ***!
+  \*****************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-var log = __webpack_require__(/*! ../util/log */ "./node_modules/scratch-vm/src/util/log.js");
+const log = __webpack_require__(/*! ../util/log */ "./src/util/log.js");
 
 /**
  * @typedef {object} DispatchCallMessage - a message to the dispatch system representing a service method call
@@ -813,9 +626,8 @@ var log = __webpack_require__(/*! ../util/log */ "./node_modules/scratch-vm/src/
  * The SharedDispatch class is responsible for dispatch features shared by
  * {@link CentralDispatch} and {@link WorkerDispatch}.
  */
-var SharedDispatch = /*#__PURE__*/function () {
-  function SharedDispatch() {
-    _classCallCheck(this, SharedDispatch);
+class SharedDispatch {
+  constructor() {
     /**
      * List of callback registrations for promises waiting for a response from a call to a service on another
      * worker. A callback registration is an array of [resolve,reject] Promise functions.
@@ -845,259 +657,221 @@ var SharedDispatch = /*#__PURE__*/function () {
    * @param {*} [args] - the arguments to be copied to the method, if any.
    * @returns {Promise} - a promise for the return value of the service method.
    */
-  return _createClass(SharedDispatch, [{
-    key: "call",
-    value: function call(service, method) {
-      for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) {
-        args[_key - 2] = arguments[_key];
-      }
-      return this.transferCall.apply(this, [service, method, null].concat(args));
+  call(service, method) {
+    for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) {
+      args[_key - 2] = arguments[_key];
     }
+    return this.transferCall(service, method, null, ...args);
+  }
 
-    /**
-     * Call a particular method on a particular service, regardless of whether that service is provided locally or on
-     * a worker. If the service is provided by a worker, the `args` will be copied using the Structured Clone
-     * algorithm, except for any items which are also in the `transfer` list. Ownership of those items will be
-     * transferred to the worker, and they should not be used after this call.
-     * @example
-     *      dispatcher.transferCall('vm', 'setData', [myArrayBuffer], 'cat', myArrayBuffer);
-     *      // this finds the worker for the 'vm' service, transfers `myArrayBuffer` to it, then on that worker calls:
-     *      vm.setData('cat', myArrayBuffer);
-     * @param {string} service - the name of the service.
-     * @param {string} method - the name of the method.
-     * @param {Array} [transfer] - objects to be transferred instead of copied. Must be present in `args` to be useful.
-     * @param {*} [args] - the arguments to be copied to the method, if any.
-     * @returns {Promise} - a promise for the return value of the service method.
-     */
-  }, {
-    key: "transferCall",
-    value: function transferCall(service, method, transfer) {
-      try {
-        var _this$_getServiceProv = this._getServiceProvider(service),
-          provider = _this$_getServiceProv.provider,
-          isRemote = _this$_getServiceProv.isRemote;
-        if (provider) {
-          for (var _len2 = arguments.length, args = new Array(_len2 > 3 ? _len2 - 3 : 0), _key2 = 3; _key2 < _len2; _key2++) {
-            args[_key2 - 3] = arguments[_key2];
-          }
-          if (isRemote) {
-            return this._remoteTransferCall.apply(this, [provider, service, method, transfer].concat(args));
-          }
-          var result = provider[method].apply(provider, args);
-          return Promise.resolve(result);
+  /**
+   * Call a particular method on a particular service, regardless of whether that service is provided locally or on
+   * a worker. If the service is provided by a worker, the `args` will be copied using the Structured Clone
+   * algorithm, except for any items which are also in the `transfer` list. Ownership of those items will be
+   * transferred to the worker, and they should not be used after this call.
+   * @example
+   *      dispatcher.transferCall('vm', 'setData', [myArrayBuffer], 'cat', myArrayBuffer);
+   *      // this finds the worker for the 'vm' service, transfers `myArrayBuffer` to it, then on that worker calls:
+   *      vm.setData('cat', myArrayBuffer);
+   * @param {string} service - the name of the service.
+   * @param {string} method - the name of the method.
+   * @param {Array} [transfer] - objects to be transferred instead of copied. Must be present in `args` to be useful.
+   * @param {*} [args] - the arguments to be copied to the method, if any.
+   * @returns {Promise} - a promise for the return value of the service method.
+   */
+  transferCall(service, method, transfer) {
+    try {
+      const {
+        provider,
+        isRemote
+      } = this._getServiceProvider(service);
+      if (provider) {
+        for (var _len2 = arguments.length, args = new Array(_len2 > 3 ? _len2 - 3 : 0), _key2 = 3; _key2 < _len2; _key2++) {
+          args[_key2 - 3] = arguments[_key2];
         }
-        return Promise.reject(new Error("Service not found: ".concat(service)));
-      } catch (e) {
-        return Promise.reject(e);
-      }
-    }
-
-    /**
-     * Check if a particular service lives on another worker.
-     * @param {string} service - the service to check.
-     * @returns {boolean} - true if the service is remote (calls must cross a Worker boundary), false otherwise.
-     * @private
-     */
-  }, {
-    key: "_isRemoteService",
-    value: function _isRemoteService(service) {
-      return this._getServiceProvider(service).isRemote;
-    }
-
-    /**
-     * Like {@link call}, but force the call to be posted through a particular communication channel.
-     * @param {object} provider - send the call through this object's `postMessage` function.
-     * @param {string} service - the name of the service.
-     * @param {string} method - the name of the method.
-     * @param {*} [args] - the arguments to be copied to the method, if any.
-     * @returns {Promise} - a promise for the return value of the service method.
-     */
-  }, {
-    key: "_remoteCall",
-    value: function _remoteCall(provider, service, method) {
-      for (var _len3 = arguments.length, args = new Array(_len3 > 3 ? _len3 - 3 : 0), _key3 = 3; _key3 < _len3; _key3++) {
-        args[_key3 - 3] = arguments[_key3];
-      }
-      return this._remoteTransferCall.apply(this, [provider, service, method, null].concat(args));
-    }
-
-    /**
-     * Like {@link transferCall}, but force the call to be posted through a particular communication channel.
-     * @param {object} provider - send the call through this object's `postMessage` function.
-     * @param {string} service - the name of the service.
-     * @param {string} method - the name of the method.
-     * @param {Array} [transfer] - objects to be transferred instead of copied. Must be present in `args` to be useful.
-     * @param {*} [args] - the arguments to be copied to the method, if any.
-     * @returns {Promise} - a promise for the return value of the service method.
-     */
-  }, {
-    key: "_remoteTransferCall",
-    value: function _remoteTransferCall(provider, service, method, transfer) {
-      var _this = this;
-      for (var _len4 = arguments.length, args = new Array(_len4 > 4 ? _len4 - 4 : 0), _key4 = 4; _key4 < _len4; _key4++) {
-        args[_key4 - 4] = arguments[_key4];
-      }
-      return new Promise(function (resolve, reject) {
-        var responseId = _this._storeCallbacks(resolve, reject);
-
-        /** @TODO: remove this hack! this is just here so we don't try to send `util` to a worker */
-        if (args.length > 0 && typeof args[args.length - 1].yield === 'function') {
-          args.pop();
+        if (isRemote) {
+          return this._remoteTransferCall(provider, service, method, transfer, ...args);
         }
-        if (transfer) {
-          provider.postMessage({
-            service: service,
-            method: method,
-            responseId: responseId,
-            args: args
-          }, transfer);
-        } else {
-          provider.postMessage({
-            service: service,
-            method: method,
-            responseId: responseId,
-            args: args
-          });
-        }
-      });
-    }
 
-    /**
-     * Store callback functions pending a response message.
-     * @param {Function} resolve - function to call if the service method returns.
-     * @param {Function} reject - function to call if the service method throws.
-     * @returns {*} - a unique response ID for this set of callbacks. See {@link _deliverResponse}.
-     * @protected
-     */
-  }, {
-    key: "_storeCallbacks",
-    value: function _storeCallbacks(resolve, reject) {
-      var responseId = this.nextResponseId++;
-      this.callbacks[responseId] = [resolve, reject];
-      return responseId;
-    }
-
-    /**
-     * Deliver call response from a worker. This should only be called as the result of a message from a worker.
-     * @param {int} responseId - the response ID of the callback set to call.
-     * @param {DispatchResponseMessage} message - the message containing the response value(s).
-     * @protected
-     */
-  }, {
-    key: "_deliverResponse",
-    value: function _deliverResponse(responseId, message) {
-      try {
-        var _this$callbacks$respo = _slicedToArray(this.callbacks[responseId], 2),
-          resolve = _this$callbacks$respo[0],
-          reject = _this$callbacks$respo[1];
-        delete this.callbacks[responseId];
-        if (message.error) {
-          reject(message.error);
-        } else {
-          resolve(message.result);
-        }
-      } catch (e) {
-        log.error("Dispatch callback failed: ".concat(JSON.stringify(e)));
+        // TODO: verify correct `this` after switching from apply to spread
+        // eslint-disable-next-line prefer-spread
+        const result = provider[method].apply(provider, args);
+        return Promise.resolve(result);
       }
+      return Promise.reject(new Error("Service not found: ".concat(service)));
+    } catch (e) {
+      return Promise.reject(e);
     }
+  }
 
-    /**
-     * Handle a message event received from a connected worker.
-     * @param {Worker} worker - the worker which sent the message, or the global object if running in a worker.
-     * @param {MessageEvent} event - the message event to be handled.
-     * @protected
-     */
-  }, {
-    key: "_onMessage",
-    value: function _onMessage(worker, event) {
-      /** @type {DispatchMessage} */
-      var message = event.data;
-      message.args = message.args || [];
-      var promise;
-      if (message.service) {
-        if (message.service === 'dispatch') {
-          promise = this._onDispatchMessage(worker, message);
-        } else {
-          promise = this.call.apply(this, [message.service, message.method].concat(_toConsumableArray(message.args)));
-        }
-      } else if (typeof message.responseId === 'undefined') {
-        log.error("Dispatch caught malformed message from a worker: ".concat(JSON.stringify(event)));
+  /**
+   * Check if a particular service lives on another worker.
+   * @param {string} service - the service to check.
+   * @returns {boolean} - true if the service is remote (calls must cross a Worker boundary), false otherwise.
+   * @private
+   */
+  _isRemoteService(service) {
+    return this._getServiceProvider(service).isRemote;
+  }
+
+  /**
+   * Like {@link call}, but force the call to be posted through a particular communication channel.
+   * @param {object} provider - send the call through this object's `postMessage` function.
+   * @param {string} service - the name of the service.
+   * @param {string} method - the name of the method.
+   * @param {*} [args] - the arguments to be copied to the method, if any.
+   * @returns {Promise} - a promise for the return value of the service method.
+   */
+  _remoteCall(provider, service, method) {
+    for (var _len3 = arguments.length, args = new Array(_len3 > 3 ? _len3 - 3 : 0), _key3 = 3; _key3 < _len3; _key3++) {
+      args[_key3 - 3] = arguments[_key3];
+    }
+    return this._remoteTransferCall(provider, service, method, null, ...args);
+  }
+
+  /**
+   * Like {@link transferCall}, but force the call to be posted through a particular communication channel.
+   * @param {object} provider - send the call through this object's `postMessage` function.
+   * @param {string} service - the name of the service.
+   * @param {string} method - the name of the method.
+   * @param {Array} [transfer] - objects to be transferred instead of copied. Must be present in `args` to be useful.
+   * @param {*} [args] - the arguments to be copied to the method, if any.
+   * @returns {Promise} - a promise for the return value of the service method.
+   */
+  _remoteTransferCall(provider, service, method, transfer) {
+    for (var _len4 = arguments.length, args = new Array(_len4 > 4 ? _len4 - 4 : 0), _key4 = 4; _key4 < _len4; _key4++) {
+      args[_key4 - 4] = arguments[_key4];
+    }
+    return new Promise((resolve, reject) => {
+      const responseId = this._storeCallbacks(resolve, reject);
+
+      /** @TODO: remove this hack! this is just here so we don't try to send `util` to a worker */
+      if (args.length > 0 && typeof args[args.length - 1].yield === 'function') {
+        args.pop();
+      }
+      if (transfer) {
+        provider.postMessage({
+          service,
+          method,
+          responseId,
+          args
+        }, transfer);
       } else {
-        this._deliverResponse(message.responseId, message);
+        provider.postMessage({
+          service,
+          method,
+          responseId,
+          args
+        });
       }
-      if (promise) {
-        if (typeof message.responseId === 'undefined') {
-          log.error("Dispatch message missing required response ID: ".concat(JSON.stringify(event)));
-        } else {
-          promise.then(function (result) {
-            return worker.postMessage({
-              responseId: message.responseId,
-              result: result
-            });
-          }, function (error) {
-            return worker.postMessage({
-              responseId: message.responseId,
-              error: error
-            });
-          });
-        }
+    });
+  }
+
+  /**
+   * Store callback functions pending a response message.
+   * @param {Function} resolve - function to call if the service method returns.
+   * @param {Function} reject - function to call if the service method throws.
+   * @returns {*} - a unique response ID for this set of callbacks. See {@link _deliverResponse}.
+   * @protected
+   */
+  _storeCallbacks(resolve, reject) {
+    const responseId = this.nextResponseId++;
+    this.callbacks[responseId] = [resolve, reject];
+    return responseId;
+  }
+
+  /**
+   * Deliver call response from a worker. This should only be called as the result of a message from a worker.
+   * @param {int} responseId - the response ID of the callback set to call.
+   * @param {DispatchResponseMessage} message - the message containing the response value(s).
+   * @protected
+   */
+  _deliverResponse(responseId, message) {
+    try {
+      const [resolve, reject] = this.callbacks[responseId];
+      delete this.callbacks[responseId];
+      if (message.error) {
+        reject(message.error);
+      } else {
+        resolve(message.result);
+      }
+    } catch (e) {
+      log.error("Dispatch callback failed: ".concat(JSON.stringify(e)));
+    }
+  }
+
+  /**
+   * Handle a message event received from a connected worker.
+   * @param {Worker} worker - the worker which sent the message, or the global object if running in a worker.
+   * @param {MessageEvent} event - the message event to be handled.
+   * @protected
+   */
+  _onMessage(worker, event) {
+    /** @type {DispatchMessage} */
+    const message = event.data;
+    message.args = message.args || [];
+    let promise;
+    if (message.service) {
+      if (message.service === 'dispatch') {
+        promise = this._onDispatchMessage(worker, message);
+      } else {
+        promise = this.call(message.service, message.method, ...message.args);
+      }
+    } else if (typeof message.responseId === 'undefined') {
+      log.error("Dispatch caught malformed message from a worker: ".concat(JSON.stringify(event)));
+    } else {
+      this._deliverResponse(message.responseId, message);
+    }
+    if (promise) {
+      if (typeof message.responseId === 'undefined') {
+        log.error("Dispatch message missing required response ID: ".concat(JSON.stringify(event)));
+      } else {
+        promise.then(result => worker.postMessage({
+          responseId: message.responseId,
+          result
+        }), error => worker.postMessage({
+          responseId: message.responseId,
+          error
+        }));
       }
     }
+  }
 
-    /**
-     * Fetch the service provider object for a particular service name.
-     * @abstract
-     * @param {string} service - the name of the service to look up
-     * @returns {{provider:(object|Worker), isRemote:boolean}} - the means to contact the service, if found
-     * @protected
-     */
-  }, {
-    key: "_getServiceProvider",
-    value: function _getServiceProvider(service) {
-      throw new Error("Could not get provider for ".concat(service, ": _getServiceProvider not implemented"));
-    }
+  /**
+   * Fetch the service provider object for a particular service name.
+   * @abstract
+   * @param {string} service - the name of the service to look up
+   * @returns {{provider:(object|Worker), isRemote:boolean}} - the means to contact the service, if found
+   * @protected
+   */
+  _getServiceProvider(service) {
+    throw new Error("Could not get provider for ".concat(service, ": _getServiceProvider not implemented"));
+  }
 
-    /**
-     * Handle a call message sent to the dispatch service itself
-     * @abstract
-     * @param {Worker} worker - the worker which sent the message.
-     * @param {DispatchCallMessage} message - the message to be handled.
-     * @returns {Promise|undefined} - a promise for the results of this operation, if appropriate
-     * @private
-     */
-  }, {
-    key: "_onDispatchMessage",
-    value: function _onDispatchMessage(worker, message) {
-      throw new Error("Unimplemented dispatch message handler cannot handle ".concat(message.method, " method"));
-    }
-  }]);
-}();
+  /**
+   * Handle a call message sent to the dispatch service itself
+   * @abstract
+   * @param {Worker} worker - the worker which sent the message.
+   * @param {DispatchCallMessage} message - the message to be handled.
+   * @returns {Promise|undefined} - a promise for the results of this operation, if appropriate
+   * @private
+   */
+  _onDispatchMessage(worker, message) {
+    throw new Error("Unimplemented dispatch message handler cannot handle ".concat(message.method, " method"));
+  }
+}
 module.exports = SharedDispatch;
 
 /***/ }),
 
-/***/ "./node_modules/scratch-vm/src/dispatch/worker-dispatch.js":
-/*!*****************************************************************!*\
-  !*** ./node_modules/scratch-vm/src/dispatch/worker-dispatch.js ***!
-  \*****************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ "./src/dispatch/worker-dispatch.js":
+/*!*****************************************!*\
+  !*** ./src/dispatch/worker-dispatch.js ***!
+  \*****************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
-function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
-function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _inherits(t, e) { if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(e && e.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), e && _setPrototypeOf(t, e); }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-var SharedDispatch = __webpack_require__(/*! ./shared-dispatch */ "./node_modules/scratch-vm/src/dispatch/shared-dispatch.js");
-var log = __webpack_require__(/*! ../util/log */ "./node_modules/scratch-vm/src/util/log.js");
+const SharedDispatch = __webpack_require__(/*! ./shared-dispatch */ "./src/dispatch/shared-dispatch.js");
+const log = __webpack_require__(/*! ../util/log */ "./src/util/log.js");
 
 /**
  * This class provides a Worker with the means to participate in the message dispatch system managed by CentralDispatch.
@@ -1106,11 +880,9 @@ var log = __webpack_require__(/*! ../util/log */ "./node_modules/scratch-vm/src/
  * worker boundaries as needed.
  * @see {CentralDispatch}
  */
-var WorkerDispatch = /*#__PURE__*/function (_SharedDispatch) {
-  function WorkerDispatch() {
-    var _this;
-    _classCallCheck(this, WorkerDispatch);
-    _this = _callSuper(this, WorkerDispatch);
+class WorkerDispatch extends SharedDispatch {
+  constructor() {
+    super();
 
     /**
      * This promise will be resolved when we have successfully connected to central dispatch.
@@ -1118,8 +890,8 @@ var WorkerDispatch = /*#__PURE__*/function (_SharedDispatch) {
      * @see {waitForConnection}
      * @private
      */
-    _this._connectionPromise = new Promise(function (resolve) {
-      _this._onConnect = resolve;
+    this._connectionPromise = new Promise(resolve => {
+      this._onConnect = resolve;
     });
 
     /**
@@ -1129,12 +901,11 @@ var WorkerDispatch = /*#__PURE__*/function (_SharedDispatch) {
      * @see {setService}
      * @type {object}
      */
-    _this.services = {};
-    _this._onMessage = _this._onMessage.bind(_this, self);
+    this.services = {};
+    this._onMessage = this._onMessage.bind(this, self);
     if (typeof self !== 'undefined') {
-      self.onmessage = _this._onMessage;
+      self.onmessage = this._onMessage;
     }
-    return _this;
   }
 
   /**
@@ -1145,97 +916,81 @@ var WorkerDispatch = /*#__PURE__*/function (_SharedDispatch) {
    *          dispatch.call('myService', 'hello');
    *      })
    */
-  _inherits(WorkerDispatch, _SharedDispatch);
-  return _createClass(WorkerDispatch, [{
-    key: "waitForConnection",
-    get: function get() {
-      return this._connectionPromise;
-    }
+  get waitForConnection() {
+    return this._connectionPromise;
+  }
 
-    /**
-     * Set a local object as the global provider of the specified service.
-     * WARNING: Any method on the provider can be called from any worker within the dispatch system.
-     * @param {string} service - a globally unique string identifying this service. Examples: 'vm', 'gui', 'extension9'.
-     * @param {object} provider - a local object which provides this service.
-     * @returns {Promise} - a promise which will resolve once the service is registered.
-     */
-  }, {
-    key: "setService",
-    value: function setService(service, provider) {
-      var _this2 = this;
-      if (this.services.hasOwnProperty(service)) {
-        log.warn("Worker dispatch replacing existing service provider for ".concat(service));
-      }
-      this.services[service] = provider;
-      return this.waitForConnection.then(function () {
-        return _this2._remoteCall(self, 'dispatch', 'setService', service);
-      });
+  /**
+   * Set a local object as the global provider of the specified service.
+   * WARNING: Any method on the provider can be called from any worker within the dispatch system.
+   * @param {string} service - a globally unique string identifying this service. Examples: 'vm', 'gui', 'extension9'.
+   * @param {object} provider - a local object which provides this service.
+   * @returns {Promise} - a promise which will resolve once the service is registered.
+   */
+  setService(service, provider) {
+    if (Object.prototype.hasOwnProperty.call(this.services, service)) {
+      log.warn("Worker dispatch replacing existing service provider for ".concat(service));
     }
+    this.services[service] = provider;
+    return this.waitForConnection.then(() => this._remoteCall(self, 'dispatch', 'setService', service));
+  }
 
-    /**
-     * Fetch the service provider object for a particular service name.
-     * @override
-     * @param {string} service - the name of the service to look up
-     * @returns {{provider:(object|Worker), isRemote:boolean}} - the means to contact the service, if found
-     * @protected
-     */
-  }, {
-    key: "_getServiceProvider",
-    value: function _getServiceProvider(service) {
-      // if we don't have a local service by this name, contact central dispatch by calling `postMessage` on self
-      var provider = this.services[service];
-      return {
-        provider: provider || self,
-        isRemote: !provider
-      };
-    }
+  /**
+   * Fetch the service provider object for a particular service name.
+   * @override
+   * @param {string} service - the name of the service to look up
+   * @returns {{provider:(object|Worker), isRemote:boolean}} - the means to contact the service, if found
+   * @protected
+   */
+  _getServiceProvider(service) {
+    // if we don't have a local service by this name, contact central dispatch by calling `postMessage` on self
+    const provider = this.services[service];
+    return {
+      provider: provider || self,
+      isRemote: !provider
+    };
+  }
 
-    /**
-     * Handle a call message sent to the dispatch service itself
-     * @override
-     * @param {Worker} worker - the worker which sent the message.
-     * @param {DispatchCallMessage} message - the message to be handled.
-     * @returns {Promise|undefined} - a promise for the results of this operation, if appropriate
-     * @protected
-     */
-  }, {
-    key: "_onDispatchMessage",
-    value: function _onDispatchMessage(worker, message) {
-      var promise;
-      switch (message.method) {
-        case 'handshake':
-          promise = this._onConnect();
-          break;
-        case 'terminate':
-          // Don't close until next tick, after sending confirmation back
-          setTimeout(function () {
-            return self.close();
-          }, 0);
-          promise = Promise.resolve();
-          break;
-        default:
-          log.error("Worker dispatch received message for unknown method: ".concat(message.method));
-      }
-      return promise;
+  /**
+   * Handle a call message sent to the dispatch service itself
+   * @override
+   * @param {Worker} worker - the worker which sent the message.
+   * @param {DispatchCallMessage} message - the message to be handled.
+   * @returns {Promise|undefined} - a promise for the results of this operation, if appropriate
+   * @protected
+   */
+  _onDispatchMessage(worker, message) {
+    let promise;
+    switch (message.method) {
+      case 'handshake':
+        promise = this._onConnect();
+        break;
+      case 'terminate':
+        // Don't close until next tick, after sending confirmation back
+        setTimeout(() => self.close(), 0);
+        promise = Promise.resolve();
+        break;
+      default:
+        log.error("Worker dispatch received message for unknown method: ".concat(message.method));
     }
-  }]);
-}(SharedDispatch);
+    return promise;
+  }
+}
 module.exports = new WorkerDispatch();
 
 /***/ }),
 
-/***/ "./node_modules/scratch-vm/src/extension-support/argument-type.js":
-/*!************************************************************************!*\
-  !*** ./node_modules/scratch-vm/src/extension-support/argument-type.js ***!
-  \************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
+/***/ "./src/extension-support/argument-type.js":
+/*!************************************************!*\
+  !*** ./src/extension-support/argument-type.js ***!
+  \************************************************/
+/***/ ((module) => {
 
 /**
  * Block argument types
  * @enum {string}
  */
-var ArgumentType = {
+const ArgumentType = {
   /**
    * Numeric value with angle picker
    */
@@ -1273,18 +1028,17 @@ module.exports = ArgumentType;
 
 /***/ }),
 
-/***/ "./node_modules/scratch-vm/src/extension-support/block-type.js":
-/*!*********************************************************************!*\
-  !*** ./node_modules/scratch-vm/src/extension-support/block-type.js ***!
-  \*********************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
+/***/ "./src/extension-support/block-type.js":
+/*!*********************************************!*\
+  !*** ./src/extension-support/block-type.js ***!
+  \*********************************************/
+/***/ ((module) => {
 
 /**
  * Types of block
  * @enum {string}
  */
-var BlockType = {
+const BlockType = {
   /**
    * Boolean reporter with hexagonal shape
    */
@@ -1325,18 +1079,17 @@ module.exports = BlockType;
 
 /***/ }),
 
-/***/ "./node_modules/scratch-vm/src/extension-support/target-type.js":
-/*!**********************************************************************!*\
-  !*** ./node_modules/scratch-vm/src/extension-support/target-type.js ***!
-  \**********************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
+/***/ "./src/extension-support/target-type.js":
+/*!**********************************************!*\
+  !*** ./src/extension-support/target-type.js ***!
+  \**********************************************/
+/***/ ((module) => {
 
 /**
  * Default types of Target supported by the VM
  * @enum {string}
  */
-var TargetType = {
+const TargetType = {
   /**
    * Rendered target which can move, change costumes, etc.
    */
@@ -1350,49 +1103,117 @@ module.exports = TargetType;
 
 /***/ }),
 
-/***/ "./node_modules/scratch-vm/src/util/log.js":
-/*!*************************************************!*\
-  !*** ./node_modules/scratch-vm/src/util/log.js ***!
-  \*************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
+/***/ "./src/util/log.js":
+/*!*************************!*\
+  !*** ./src/util/log.js ***!
+  \*************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-var minilog = __webpack_require__(/*! minilog */ "./node_modules/minilog/lib/web/index.js");
+const minilog = __webpack_require__(/*! minilog */ "./node_modules/minilog/lib/web/index.js");
 minilog.enable();
 module.exports = minilog('vm');
 
-/***/ }),
-
-/***/ "./node_modules/webpack/buildin/global.js":
-/*!***********************************!*\
-  !*** (webpack)/buildin/global.js ***!
-  \***********************************/
-/*! no static exports found */
-/***/ (function(module, exports) {
-
-var g;
-
-// This works in non-strict mode
-g = (function() {
-	return this;
-})();
-
-try {
-	// This works if eval is allowed (see CSP)
-	g = g || new Function("return this")();
-} catch (e) {
-	// This works if the window reference is available
-	if (typeof window === "object") g = window;
-}
-
-// g can still be undefined, but nothing to do about it...
-// We return undefined, instead of nothing here, so it's
-// easier to handle this case. if(!global) { ...}
-
-module.exports = g;
-
-
 /***/ })
 
-/******/ });
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/global */
+/******/ 	(() => {
+/******/ 		__webpack_require__.g = (function() {
+/******/ 			if (typeof globalThis === 'object') return globalThis;
+/******/ 			try {
+/******/ 				return this || new Function('return this')();
+/******/ 			} catch (e) {
+/******/ 				if (typeof window === 'object') return window;
+/******/ 			}
+/******/ 		})();
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+var __webpack_exports__ = {};
+// This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
+(() => {
+/*!***************************************************!*\
+  !*** ./src/extension-support/extension-worker.js ***!
+  \***************************************************/
+/* eslint-env worker */
+
+const ArgumentType = __webpack_require__(/*! ../extension-support/argument-type */ "./src/extension-support/argument-type.js");
+const BlockType = __webpack_require__(/*! ../extension-support/block-type */ "./src/extension-support/block-type.js");
+const dispatch = __webpack_require__(/*! ../dispatch/worker-dispatch */ "./src/dispatch/worker-dispatch.js");
+const TargetType = __webpack_require__(/*! ../extension-support/target-type */ "./src/extension-support/target-type.js");
+class ExtensionWorker {
+  constructor() {
+    this.nextExtensionId = 0;
+    this.initialRegistrations = [];
+    dispatch.waitForConnection.then(() => {
+      dispatch.call('extensions', 'allocateWorker').then(x => {
+        const [id, extension] = x;
+        this.workerId = id;
+        try {
+          importScripts(extension);
+          const initialRegistrations = this.initialRegistrations;
+          this.initialRegistrations = null;
+          Promise.all(initialRegistrations).then(() => dispatch.call('extensions', 'onWorkerInit', id));
+        } catch (e) {
+          dispatch.call('extensions', 'onWorkerInit', id, e);
+        }
+      });
+    });
+    this.extensions = [];
+  }
+  register(extensionObject) {
+    const extensionId = this.nextExtensionId++;
+    this.extensions.push(extensionObject);
+    const serviceName = "extension.".concat(this.workerId, ".").concat(extensionId);
+    const promise = dispatch.setService(serviceName, extensionObject).then(() => dispatch.call('extensions', 'registerExtensionService', serviceName));
+    if (this.initialRegistrations) {
+      this.initialRegistrations.push(promise);
+    }
+    return promise;
+  }
+}
+__webpack_require__.g.Scratch = __webpack_require__.g.Scratch || {};
+__webpack_require__.g.Scratch.ArgumentType = ArgumentType;
+__webpack_require__.g.Scratch.BlockType = BlockType;
+__webpack_require__.g.Scratch.TargetType = TargetType;
+
+/**
+ * Expose only specific parts of the worker to extensions.
+ */
+const extensionWorker = new ExtensionWorker();
+__webpack_require__.g.Scratch.extensions = {
+  register: extensionWorker.register.bind(extensionWorker)
+};
+})();
+
+/******/ 	return __webpack_exports__;
+/******/ })()
+;
+});
 //# sourceMappingURL=extension-worker.js.map
