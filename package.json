@@ -163,5 +163,11 @@
       "\\.(css|less)$": "<rootDir>/test/__mocks__/styleMock.js",
       "editor-msgs(\\.js)?$": "<rootDir>/test/__mocks__/editor-msgs-mock.js"
     }
+  },
+  "allowScripts": {
+    "core-js@3.51.0": true,
+    "core-js@2.5.7": true,
+    "core-js@2.3.0": true,
+    "chromedriver@117.0.3": true
   }
 }
