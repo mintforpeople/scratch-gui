@@ -14,7 +14,7 @@
     "build": "npm run clean && webpack --colors --bail",
     "clean": "rimraf ./build && mkdirp build && rimraf ./dist && mkdirp dist",
     "pre-deploy": "node scripts/pre-deploy.js",
-    "gh-pages": "gh-pages -t -d build -m \"[skip ci] Build for $(git log --pretty=format:%H -n1)\"",
+    "gh-pages": "node scripts/gh-pages.js",
     "deploy": "npm run pre-deploy && npm run gh-pages",
     "prepare": "husky install",
     "prepublish": "node scripts/prepublish.mjs",
