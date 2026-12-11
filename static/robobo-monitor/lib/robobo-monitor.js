@@ -218,7 +218,10 @@ function setElementVisibility(element, visibility) {
 
 /** Sets the HTML content of the specified element */
 function setElementHTML(element, html) {
-    document.getElementById(element).innerHTML = html;
+    var el = document.getElementById(element);
+    if (el) {
+        el.innerHTML = html;
+    }
 }
 
 /*
