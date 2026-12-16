@@ -190,7 +190,10 @@ module.exports = [
                 patterns: [
                     {
                         from: 'static',
-                        to: 'static'
+                        to: 'static',
+                        globOptions: {
+                            ignore: ['**/.git/**']
+                        }
                     }
                 ]
             }),
