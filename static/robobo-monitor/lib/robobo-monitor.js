@@ -179,6 +179,7 @@ function createGaugeElements() {
 
 function createElements() {
   createGaugeElements();
+  initRemoteControl();
 }
 
 /** Converts undefined in ' ' **/
@@ -388,7 +389,9 @@ function registerRemoteCallbacks(rem) {
     rem.registerCallback("onBrightnessChanged", function() {});
 
     rem.registerCallback("onError", function() {});
-    rem.registerCallback("onConnectionChanges", function() {});
+    rem.registerCallback("onConnectionChanges", function(state) {
+      setRemoteControlEnabled(state === 2 || isRoboboConnected());
+    });
 
 
     rem.registerCallback("onNewNote", function() {
@@ -425,6 +428,8 @@ function isWhiteNote(note) {
 /** This function updates sensing data by polling to the remote library.
     It is mean to be called periodically using JS setInverval() */
 function updateSensors() {
+
+    setRemoteControlEnabled(isRoboboConnected());
 
     //update brightness sensor
     setElementHTML("brightness-sensor-value", replaceUndefined(rem.getBrightness())+ " Lux");
@@ -595,4 +600,169 @@ function updateSensors() {
       wheelRightSpeedGauge.set(rightSpeed);
     }
 
+}
+
+/* Remote Control */
+
+var RC_DIRECTIONS = {
+  up:    { l:  1, r:  1, btnId: "rc-btn-up" },
+  down:  { l: -1, r: -1, btnId: "rc-btn-down" },
+  left:  { l: -1, r:  1, btnId: "rc-btn-left" },
+  right: { l:  1, r: -1, btnId: "rc-btn-right" }
+};
+
+var RC_KEY_MAP = {
+  w: "up", arrowup: "up",
+  s: "down", arrowdown: "down",
+  a: "left", arrowleft: "left",
+  d: "right", arrowright: "right"
+};
+
+var rcActiveDir = null;
+var rcActiveKey = null;
+
+function isRoboboConnected() {
+  return typeof rem !== "undefined" && rem && rem.isConnected();
+}
+
+function setRemoteControlEnabled(enabled) {
+  var panel = document.getElementById("remote-control-panel");
+  if (!panel) return;
+  var wasDisabled = panel.classList.contains("rc-disabled");
+  if (wasDisabled === !enabled) return;
+  panel.classList.toggle("rc-disabled", !enabled);
+  var controls = panel.querySelectorAll("button, input");
+  for (var i = 0; i < controls.length; i++) {
+    controls[i].disabled = !enabled;
+    if (enabled) {
+      controls[i].removeAttribute("disabled");
+    } else {
+      controls[i].setAttribute("disabled", "disabled");
+    }
+  }
+  if (!enabled) {
+    stopDrive(true);
+  }
+}
+
+function clearActiveDpadButtons() {
+  Object.keys(RC_DIRECTIONS).forEach(function(dir) {
+    var btn = document.getElementById(RC_DIRECTIONS[dir].btnId);
+    if (btn) btn.classList.remove("rc-btn-active");
+  });
+}
+
+function startDrive(dir) {
+  var spec = RC_DIRECTIONS[dir];
+  if (!spec || !isRoboboConnected()) return;
+  var speedEl = document.getElementById("rc-speed");
+  var speed = speedEl ? parseInt(speedEl.value, 10) : 15;
+  clearActiveDpadButtons();
+  var btn = document.getElementById(spec.btnId);
+  if (btn) btn.classList.add("rc-btn-active");
+  rcActiveDir = dir;
+  rem.moveWheelsSeparated(spec.l * speed, spec.r * speed, 60000);
+}
+
+function stopDrive(force) {
+  if (!force && rcActiveDir === null) return;
+  rcActiveDir = null;
+  rcActiveKey = null;
+  clearActiveDpadButtons();
+  if (isRoboboConnected()) {
+    rem.moveWheelsSeparated(0, 0, 1);
+  }
+}
+
+function sendPanPosition(deg) {
+  if (!isRoboboConnected()) return;
+  // movePan adds 180 internally via scratchToRoboboAngle
+  rem.movePan(rem.roboboToScratchAngle(deg), 25);
+}
+
+function sendTiltPosition(deg) {
+  if (!isRoboboConnected()) return;
+  rem.moveTilt(deg, 10);
+}
+
+function bindThrottledSlider(sliderId, labelId, sendFn) {
+  var slider = document.getElementById(sliderId);
+  var label = document.getElementById(labelId);
+  if (!slider) return;
+  var lastSent = 0;
+
+  slider.addEventListener("input", function() {
+    var val = parseInt(slider.value, 10);
+    if (label) label.innerHTML = val + "&deg;";
+    var now = Date.now();
+    if (now - lastSent >= 80) {
+      lastSent = now;
+      sendFn(val);
+    }
+  });
+
+  slider.addEventListener("change", function() {
+    var val = parseInt(slider.value, 10);
+    if (label) label.innerHTML = val + "&deg;";
+    lastSent = Date.now();
+    sendFn(val);
+  });
+}
+
+function initRemoteControl() {
+  Object.keys(RC_DIRECTIONS).forEach(function(dir) {
+    var btn = document.getElementById(RC_DIRECTIONS[dir].btnId);
+    if (!btn) return;
+    btn.addEventListener("pointerdown", function(e) {
+      e.preventDefault();
+      startDrive(dir);
+    });
+    btn.addEventListener("pointerup", function() { stopDrive(false); });
+    btn.addEventListener("pointercancel", function() { stopDrive(false); });
+    btn.addEventListener("pointerleave", function() { stopDrive(false); });
+  });
+
+  var speedSlider = document.getElementById("rc-speed");
+  var speedVal = document.getElementById("rc-speed-val");
+  if (speedSlider && speedVal) {
+    speedSlider.addEventListener("input", function() {
+      speedVal.textContent = speedSlider.value;
+    });
+  }
+
+  bindThrottledSlider("rc-pan", "rc-pan-val", sendPanPosition);
+  bindThrottledSlider("rc-tilt", "rc-tilt-val", sendTiltPosition);
+
+  document.addEventListener("keydown", function(e) {
+    var toggle = document.getElementById("rc-keys-toggle");
+    if (!toggle || !toggle.checked || !isRoboboConnected()) return;
+    var active = document.activeElement;
+    if (active && (active.tagName === "TEXTAREA" || active.tagName === "SELECT" || (active.tagName === "INPUT" && active.type === "text"))) {
+      return;
+    }
+    var key = e.key.toLowerCase();
+    if (key === " ") {
+      e.preventDefault();
+      stopDrive(true);
+      return;
+    }
+    var dir = RC_KEY_MAP[key];
+    if (dir && !e.repeat) {
+      e.preventDefault();
+      rcActiveKey = key;
+      startDrive(dir);
+    }
+  });
+
+  document.addEventListener("keyup", function(e) {
+    if (rcActiveKey && e.key.toLowerCase() === rcActiveKey) {
+      stopDrive(false);
+    }
+  });
+
+  window.addEventListener("blur", function() {
+    stopDrive(false);
+  });
+
+  setRemoteControlEnabled(isRoboboConnected());
 }

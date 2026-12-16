@@ -8,7 +8,7 @@
   <title>Robobo Monitor</title>
   <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1, maximum-scale=1">
   <link rel="stylesheet" href="css/font-awesome.min.css">
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/main.css?v=3">
   <link rel="stylesheet" href="css/robobo-monitor-grid.css">
   <link rel="stylesheet" href="css/piano.css">
 </head>
@@ -324,6 +324,43 @@
           </div>
         </div>
       </div>
+      <div class="item" data-id="15" id="remote-control-block">
+        <div class="item-content">
+          <div class="card-left-icon"><img src="img/icon.png"></div>
+          <div class="card-title">REMOTE CONTROL</div>
+          <div class="card-icon">R</div>
+          <div class="card-content card-content-expanded">
+            <div id="remote-control-panel" class="rc-panel rc-disabled">
+              <div class="rc-dpad">
+                <div></div>
+                <button type="button" class="rc-btn" id="rc-btn-up" data-dir="up" title="Forward (W / Up)" disabled>&#9650;</button>
+                <div></div>
+                <button type="button" class="rc-btn rc-btn-turn" id="rc-btn-left" data-dir="left" title="Turn Left (A / Left)" disabled>&#8634;</button>
+                <button type="button" class="rc-btn" id="rc-btn-down" data-dir="down" title="Backward (S / Down)" disabled>&#9660;</button>
+                <button type="button" class="rc-btn rc-btn-turn" id="rc-btn-right" data-dir="right" title="Turn Right (D / Right)" disabled>&#8635;</button>
+              </div>
+              <div class="rc-row">
+                <label for="rc-speed">Speed <span class="value" id="rc-speed-val">15</span></label>
+                <input type="range" id="rc-speed" class="rc-slider" min="15" max="100" value="15" disabled>
+              </div>
+              <div class="rc-row rc-keys-row">
+                <label class="rc-checkbox-label">
+                  <input type="checkbox" id="rc-keys-toggle" disabled> WASD / Arrows
+                </label>
+              </div>
+              <hr class="rc-divider">
+              <div class="rc-row">
+                <label for="rc-pan">Pan <span class="value" id="rc-pan-val">180&deg;</span></label>
+                <input type="range" id="rc-pan" class="rc-slider" min="11" max="343" value="180" disabled>
+              </div>
+              <div class="rc-row">
+                <label for="rc-tilt">Tilt <span class="value" id="rc-tilt-val">90&deg;</span></label>
+                <input type="range" id="rc-tilt" class="rc-slider" min="7" max="105" value="90" disabled>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
   </section>
@@ -337,7 +374,7 @@
   <!--
         <script type="text/javascript" src="https://mytechia.github.io/robobo-scratch-extension/2/utilities.js"></script>    
     -->
-  <script type="text/javascript" src="lib/robobo-monitor.js"></script>
+  <script type="text/javascript" src="lib/robobo-monitor.js?v=3"></script>
 
   <script>
     //Lets create a new instance of the Robobo Remote JS Library and connect it to a Robobo
