@@ -65,3 +65,102 @@ section.monitor {
 .disconnected {
   opacity: 0.2;
 }
+
+/* Remote Control Card */
+
+.rc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rc-panel.rc-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.rc-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows: repeat(2, 30px);
+  gap: 4px;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+.rc-btn {
+  background-color: #0d2c67;
+  color: #c4e8fe;
+  border: 1px solid #c4e8fe;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  touch-action: none;
+}
+
+.rc-btn:hover:not(:disabled) {
+  background-color: #16449b;
+}
+
+.rc-btn:active:not(:disabled),
+.rc-btn.rc-btn-active {
+  background-color: #c4e8fe;
+  color: #0d2c67;
+}
+
+.rc-btn:disabled {
+  cursor: not-allowed;
+}
+
+.rc-btn-turn {
+  font-size: 16px;
+}
+
+.rc-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.rc-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rc-row .value {
+  width: auto;
+  padding: 1px 5px;
+}
+
+.rc-slider {
+  width: 100%;
+  margin: 0;
+  accent-color: #0d2c67;
+  cursor: pointer;
+}
+
+.rc-slider:disabled {
+  cursor: not-allowed;
+}
+
+.rc-keys-row {
+  margin-top: 2px;
+}
+
+.rc-checkbox-label {
+  justify-content: flex-start !important;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.rc-divider {
+  border: 0;
+  border-top: 1px solid rgba(196, 232, 254, 0.5);
+  margin: 3px 0;
+}
